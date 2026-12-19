@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARIS MARKET | Onlayn alış-veriş</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://wa.me; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --green: #10b981;
+    --green-dark: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #f59e0b;
+    --amber-dark: #d97706;
+    --red: #ef4444;
+    --navy: #0f172a;
+    --navy-2: #1e293b;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --radius: 18px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+}
+header {
+    background: linear-gradient(135deg, #0b1220 0%, #0f172a 55%, #0f766e 140%);
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.28);
+}
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #34d399, #10b981);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+.logo span { color: #34d399; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
+button, .btn {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    font-family: inherit;
+    transition: transform .18s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+}
+button:hover, .btn:hover { transform: translateY(-1px); }
+button:active, .btn:active { transform: translateY(0); }
+nav button {
+    background: rgba(255,255,255,0.08);
+    color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+nav button:hover { background: rgba(255,255,255,0.16); }
+.hero {
+    background:
+        radial-gradient(900px 400px at 15% 10%, rgba(16,185,129,0.35), transparent 55%),
+        radial-gradient(700px 350px at 90% 20%, rgba(245,158,11,0.18), transparent 50%),
+        linear-gradient(130deg, #0b1220 0%, #0f172a 45%, #0f766e 100%);
+    color: white;
+    text-align: center;
+    padding: 70px 20px 60px;
+    position: relative;
+    overflow: hidden;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 80px;
+    background: linear-gradient(to top, var(--bg), transparent);
+    pointer-events: none;
+}
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+.hero p {
+    color: #b7f7d8;
+    font-size: 16px;
+    max-width: 640px;
+    margin: 0 auto 10px;
+}
+.promo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fde68a;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 14px;
+}
+.search {
+    display: flex;
+    gap: 10px;
+    max-width: 560px;
+    margin: 28px auto 0;
+}
+.search input {
+    flex: 1;
+    margin: 0;
+    background: rgba(255,255,255,0.97);
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 7px 0;
+    font-size: 15px;
+    background: #fff;
+    font-family: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+textarea { min-height: 100px; resize: vertical; }
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 18px 40px;
+}
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.section-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+}
+.sort-box select { margin: 0; min-width: 210px; }
+.category-chips {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 2px 16px;
+    margin-bottom: 10px;
+    scrollbar-width: thin;
+}
+.chip {
+    background: var(--surface);
+    color: #334155;
+    border: 1px solid var(--line);
+    padding: 10px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+}
+.chip:hover { border-color: var(--green); color: var(--green-dark); }
+.chip.active {
+    background: linear-gradient(120deg, var(--green-dark), var(--green));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.3);
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+}
+.product {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(226,232,240,0.8);
+}
+.product.vip-card {
+    border: 2px solid #f59e0b;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 28%);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.18);
+}
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+}
+.product img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+.product-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.badges-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.category-badge {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.vip-badge {
+    display: inline-block;
+    background: linear-gradient(120deg, #f59e0b, #d97706);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+.price {
+    font-size: 22px;
+    color: var(--green-dark);
+    font-weight: 900;
+    margin: 10px 0 4px;
+}
+.meta-small {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 3px;
+}
+.card-action { margin-top: auto; padding-top: 14px; }
+.green { background: linear-gradient(135deg, #10b981, #059669); color: white; box-shadow: 0 8px 18px rgba(16,185,129,0.28); }
+.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); color: white; box-shadow: 0 8px 18px rgba(37,211,102,0.28); }
+.red { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+.orange { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 8px 18px rgba(245,158,11,0.28); }
+.navy { background: var(--navy-2); color: white; }
+.full { width: 100%; }
+.panel {
+    display: none;
+    background: var(--surface);
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(226,232,240,0.9);
+    animation: fadeIn .28s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.panel h2 {
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-weight: 900;
+    letter-spacing: -0.3px;
+}
+.panel-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+.phone-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+.phone-row select { width: 220px; flex-shrink: 0; }
+.phone-input-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.phone-slots {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 17px;
+    color: #94a3b8;
+    min-height: 28px;
+    align-items: center;
+    padding: 2px 2px;
+}
+.phone-slots .filled { color: var(--ink); font-weight: 800; }
+.phone-slots .slot {
+    display: inline-block;
+    min-width: 12px;
+    text-align: center;
+    border-bottom: 2px solid #cbd5e1;
+    margin: 0 1px;
+}
+.phone-slots .group-gap { width: 8px; }
+.phone-hint { font-size: 12px; color: var(--muted); }
+.phone-count { font-size: 12px; font-weight: 800; color: var(--green-dark); }
+.phone-count.bad { color: var(--red); }
+.delivery-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+.delivery-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+.delivery-pill:hover { border-color: var(--green); background: var(--green-soft); }
+.delivery-pill input { width: auto; margin: 0; }
+.plan-type-row {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0 14px;
+    flex-wrap: wrap;
+}
+.plan-type-btn {
+    flex: 1;
+    min-width: 140px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 2px solid #e2e8f0;
+    padding: 13px;
+    border-radius: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all .2s;
+}
+.plan-type-btn.active {
+    background: linear-gradient(120deg, var(--green-dark), var(--green));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28);
+}
+.vip-box {
+    background: linear-gradient(180deg, #fffbeb, #fff7ed);
+    border: 1px solid #fcd34d;
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin: 12px 0;
+}
+.vip-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: #92400e;
+    cursor: pointer;
+}
+.vip-toggle input { width: auto; margin: 0; }
+.preview {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    display: none;
+    margin: 10px 0;
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 6px;
+    border: 1px dashed var(--line);
+}
+.note-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    padding: 14px;
+    border-radius: 14px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #334155;
+}
+.discount-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+.price-old {
+    text-decoration: line-through;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-right: 8px;
+}
+.price-new { color: var(--green-dark); font-weight: 900; }
+.owner-free-box {
+    background: linear-gradient(135deg, #0f172a, #134e4a);
+    color: #ecfdf5;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #34d399;
+}
+.owner-free-box strong { color: #34d399; }
+.payment-box {
+    background: linear-gradient(180deg, #ecfdf5, #f0fdf4);
+    border: 1px solid #a7f3d0;
+    padding: 18px;
+    border-radius: 16px;
+    margin: 14px 0;
+}
+.payment-box h3 {
+    color: var(--green-dark);
+    margin-bottom: 6px;
+    font-weight: 900;
+}
+.owner-card {
+    background: #0f172a;
+    color: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.owner-card .label {
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+.owner-card .name { font-size: 18px; font-weight: 900; }
+.owner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pay-methods {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+.pay-method {
+    flex: 1;
+    min-width: 140px;
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 800;
+    transition: all .2s;
+}
+.pay-method.active {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green-dark);
+    box-shadow: 0 6px 16px rgba(16,185,129,0.15);
+}
+.pay-method small {
+    display: block;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 12px;
+}
+.receipt-zone { display: none; margin-top: 12px; }
+.receipt-preview {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    display: none;
+    margin-top: 8px;
+    border-radius: 12px;
+    border: 1px dashed var(--line);
+    background: #fff;
+    padding: 6px;
+}
+.security-note {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin: 10px 0;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.68);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    backdrop-filter: blur(4px);
+}
+.modal-content {
+    background: white;
+    padding: 26px;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 22px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.3);
+    animation: fadeIn .25s ease;
+}
+.modal-content p { margin: 6px 0; }
+footer {
+    background: linear-gradient(135deg, #0b1220, #0f172a);
+    color: white;
+    text-align: center;
+    padding: 36px 20px;
+    margin-top: 40px;
+}
+footer h2 { font-weight: 900; }
+footer p { color: #94a3b8; margin-top: 8px; }
+.empty {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    padding: 48px 20px;
+    text-align: center;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px dashed var(--line);
+}
+.divider {
+    margin: 22px 0;
+    border: none;
+    border-top: 1px solid var(--line);
+}
+.step-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 14px 0 6px;
+}
+.receipt-private {
+    margin-top: 10px;
+    padding: 10px;
+    background: #0f172a;
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+.receipt-private img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-top: 8px;
+    border-radius: 8px;
+    background: #1e293b;
+}
+@media (max-width: 640px) {
+    .hero h1 { font-size: 28px; }
+    header { justify-content: center; }
+    nav { justify-content: center; }
+    .search { flex-direction: column; }
+    .phone-row { flex-direction: column; align-items: stretch; }
+    .phone-row select { width: 100%; }
+    .panel { padding: 20px; margin: 16px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-badge">B</div>
+        <div>BARIS <span>MARKET</span></div>
+    </div>
+    <nav>
+        <button type="button" onclick="showHome()">Ana səhifə</button>
+        <button type="button" onclick="showSeller()">Satıcı ol / İcarə</button>
+        <button type="button" onclick="showMyListings()">Elanlarım</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>BARIS MARKET-ə xoş gəlmisiniz!</h1>
+    <p>Məhsulunu yerləşdir, VIP ilə önə çıxar, alıcılar birbaşa WhatsApp-a yazsın. Həftəlik və ya aylıq icarə.</p>
+    <div class="promo-pill">🎉 İlk 1 ay kampaniyası — bütün icarə haqları 50% endirimlə!</div>
+    <div class="search">
+        <input id="search" placeholder="Məhsul axtar (məs: qolbaq, saat, köynək)..." oninput="renderProducts()" autocomplete="off">
+        <button type="button" class="green" onclick="renderProducts()">Axtar</button>
+    </div>
+</section>
+
+<div class="container" id="home">
+    <div class="top-bar">
+        <h2 class="section-title">Aktiv Məhsullar</h2>
+        <div class="sort-box">
+            <select id="sortFilter" onchange="renderProducts()">
+                <option value="">Sıralama: Standart (VIP öndə)</option>
+                <option value="low">Qiymət: Ucuzdan bahaya</option>
+                <option value="high">Qiymət: Bahadan ucuza</option>
+            </select>
+        </div>
+    </div>
+    <div class="category-chips" id="categoryChips">
+        <button type="button" class="chip active" data-category="" onclick="selectCategory(this)">Hamısı</button>
+        <button type="button" class="chip" data-category="Qolbaq" onclick="selectCategory(this)">Qolbaq</button>
+        <button type="button" class="chip" data-category="Saat" onclick="selectCategory(this)">Saat</button>
+        <button type="button" class="chip" data-category="Geyim" onclick="selectCategory(this)">Geyim</button>
+        <button type="button" class="chip" data-category="Elektronika" onclick="selectCategory(this)">Elektronika</button>
+        <button type="button" class="chip" data-category="Aksesuar" onclick="selectCategory(this)">Aksesuar</button>
+        <button type="button" class="chip" data-category="Digər" onclick="selectCategory(this)">Digər</button>
+    </div>
+    <div class="products" id="products"></div>
+</div>
+
+<div class="panel" id="sellerPanel">
+    <h2>Satıcı qeydiyyatı</h2>
+    <p class="panel-sub">Profilini yadda saxla, sonra məhsul yerləşdir. Ödəniş WhatsApp ilə təsdiqlənir.</p>
+
+    <div class="step-label">1. Satıcı məlumatı</div>
+    <input id="sellerName" placeholder="Adınız və ya mağaza adı" maxlength="80" autocomplete="name">
+
+    <div class="phone-row">
+        <select id="countryCode" onchange="onCountryChange()">
+            <option value="994" selected>🇦🇿 Azərbaycan (+994)</option>
+            <option value="1">🇺🇸 ABŞ / Kanada (+1)</option>
+            <option value="90">🇹🇷 Türkiyə (+90)</option>
+            <option value="44">🇬🇧 Böyük Britaniya (+44)</option>
+            <option value="49">🇩🇪 Almaniya (+49)</option>
+            <option value="33">🇫🇷 Fransa (+33)</option>
+            <option value="39">🇮🇹 İtaliya (+39)</option>
+            <option value="34">🇪🇸 İspaniya (+34)</option>
+            <option value="7">🇷🇺 Rusiya / Qazaxıstan (+7)</option>
+            <option value="971">🇦🇪 BƏƏ (+971)</option>
+            <option value="966">🇸🇦 Səudiyyə Ərəbistanı (+966)</option>
+            <option value="81">🇯🇵 Yaponiya (+81)</option>
+            <option value="82">🇰🇷 Cənubi Koreya (+82)</option>
+            <option value="86">🇨🇳 Çin (+86)</option>
+            <option value="91">🇮🇳 Hindistan (+91)</option>
+            <option value="61">🇦🇺 Avstraliya (+61)</option>
+            <option value="55">🇧🇷 Braziliya (+55)</option>
+            <option value="52">🇲🇽 Meksika (+52)</option>
+            <option value="48">🇵🇱 Polşa (+48)</option>
+            <option value="31">🇳🇱 Niderland (+31)</option>
+            <option value="41">🇨🇭 İsveçrə (+41)</option>
+            <option value="46">🇸🇪 İsveç (+46)</option>
+            <option value="47">🇳🇴 Norveç (+47)</option>
+            <option value="995">🇬🇪 Gürcüstan (+995)</option>
+        </select>
+        <div class="phone-input-wrap">
+            <input id="sellerPhone" type="tel" inputmode="numeric" placeholder="Nömrəni yazın..." oninput="onPhoneInput()" maxlength="20" autocomplete="tel">
+            <div class="phone-slots" id="phoneSlots"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="phone-hint" id="phoneHint">Azərbaycan mobil: 9 rəqəm</span>
+                <span class="phone-count" id="phoneCount">0 / 9</span>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="green full" onclick="registerSeller()">Satıcı profilini yadda saxla</button>
+    <hr class="divider">
+
+    <div id="productForm" style="display:none">
+        <h2>Yeni məhsul yerləşdir</h2>
+        <p class="panel-sub" id="productFormSub">İcarə haqqını ödədikdən sonra elan aktiv olur.</p>
+
+        <div id="ownerFreeBanner" class="owner-free-box" style="display:none">
+            <strong>CIO / Sahib rejimi aktivdir.</strong><br>
+            Sənin nömrən OWNER ilə eynidir — elan yerləşdirmə <strong>ödənişsizdir</strong>.
+        </div>
+
+        <div class="step-label">2. Məhsul məlumatı</div>
+        <input id="productName" placeholder="Məhsulun adı (məs: Gümüş qolbaq)" maxlength="100">
+        <select id="productCategory">
+            <option>Qolbaq</option>
+            <option>Saat</option>
+            <option>Geyim</option>
+            <option>Elektronika</option>
+            <option>Aksesuar</option>
+            <option>Digər</option>
+        </select>
+        <input id="productMaterial" placeholder="Material: gümüş, qızıl, dəri və s." maxlength="60">
+        <input id="productSize" placeholder="Ölçü" maxlength="40">
+        <input id="productPrice" type="number" min="0.01" step="0.01" max="999999" placeholder="Məhsulun qiyməti (AZN)">
+
+        <div class="step-label">Çatdırılma üsulları</div>
+        <div class="delivery-options">
+            <label class="delivery-pill">
+                <input type="checkbox" class="delivery-check" value="Kuryer çatdırılması" checked>
+                Kuryer çatdırılması
+            </label>
+            <label class="delivery-pill">
+                <input type="checkbox" class="delivery-check" value="Poçt / Kargo">
+                Poçt / Kargo
+            </label>
+            <label class="delivery-pill">
+                <input type="checkbox" class="delivery-check" value="Görüşərək təhvil alma" checked>
+                Görüşərək təhvil alma
+            </label>
+        </div>
+
+        <div class="step-label">3. İcarə planı</div>
+        <div class="plan-type-row">
+            <div class="plan-type-btn active" id="btnWeekly" onclick="setPlanType('weekly')">📅 Həftəlik</div>
+            <div class="plan-type-btn" id="btnMonthly" onclick="setPlanType('monthly')">📆 Aylıq</div>
+        </div>
+        <select id="rentalPlan" onchange="updateRentalSummary()"></select>
+
+        <div class="vip-box">
+            <label class="vip-toggle">
+                <input type="checkbox" id="isVipCheck" onchange="updateRentalSummary()">
+                VIP elan et (siyahıda ən başda + VIP nişanı)
+            </label>
+            <p class="meta-small" style="margin-top:6px;color:#78350f">VIP olmadan da sadə planla yerləşdirə bilərsən.</p>
+        </div>
+
+        <div class="note-box" id="rentalSummary">Seçilən yerləşdirmə haqqı hesablanır...</div>
+        <textarea id="productDescription" placeholder="Məhsul haqqında məlumat, çatdırılma şəhərləri və ya görüş yeri" maxlength="800"></textarea>
+
+        <div class="step-label">Şəkil yüklə</div>
+        <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp,image/gif" onchange="previewImage()">
+        <img id="imagePreview" class="preview" alt="Önizləmə">
+
+        <div id="paymentSection" style="display:none">
+            <div class="payment-box">
+                <h3>Ödəniş tələb olunur</h3>
+                <p id="paymentText">Elanı yerləşdirmək üçün seçilmiş məbləği ödəyin.</p>
+
+                <div class="owner-card">
+                    <div class="label">Ödəniş üçün əlaqə (Sahib — CIO)</div>
+                    <div class="name" id="ownerName">Baris Market Admin</div>
+                    <div style="font-size:20px;font-weight:900;color:#34d399" id="ownerPhoneDisplay">+994 50 123 45 67</div>
+                    <div class="owner-actions">
+                        <a id="ownerWhatsappLink" target="_blank" rel="noopener noreferrer" style="text-decoration:none;flex:1">
+                            <button type="button" class="whatsapp full">WhatsApp ilə yaz</button>
+                        </a>
+                    </div>
+                    <p style="font-size:12px;color:#94a3b8;margin-top:4px">
+                        Kart və ya nağd ödəyə bilərsən. Hər iki halda ödəniş sübutu (şəkil) tələb olunur.
+                    </p>
+                </div>
+
+                <div class="step-label">Ödəniş üsulu</div>
+                <div class="pay-methods">
+                    <div class="pay-method active" id="payCash" onclick="setPayMethod('cash')">
+                        💵 Nağd
+                        <small>Əldə verilən pulun şəkli</small>
+                    </div>
+                    <div class="pay-method" id="payCard" onclick="setPayMethod('card')">
+                        💳 Kart
+                        <small>Bank / app qəbzi</small>
+                    </div>
+                </div>
+
+                <div class="receipt-zone" id="receiptZone" style="display:block">
+                    <div class="step-label" id="proofLabel">Nağd ödəniş şəkli (əldə verilən pul)</div>
+                    <div class="security-note">
+                        ⚠ Eyni şəkil / qəbz təkrar istifadə oluna bilməz (hash yoxlanır).<br>
+                        ⚠ AI ilə yaradılmış şəkillər şübhəli sayılır və rədd edilə bilər.<br>
+                        ⚠ Real telefon kamerası ilə çəkilmiş <strong>yeni</strong> şəkil yükləyin.
+                    </div>
+                    <input type="file" id="receiptImage" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="previewReceipt()">
+                    <img id="receiptPreview" class="receipt-preview" alt="Ödəniş sübutu önizləmə">
+                    <p class="meta-small">Şəkil ictimai elanda görünmür — yalnız Elanlarım bölməsində sənə görünür.</p>
+                    <p class="meta-small" id="aiCheckStatus" style="font-weight:700;margin-top:6px"></p>
+                </div>
+
+                <button type="button" class="orange full" style="margin-top:12px" onclick="confirmPaymentAndAdd()">
+                    ✅ Ödənişi təsdiqlə və elanı yerləşdir
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="green full" id="preparePaymentBtn" onclick="preparePayment()">
+            İcarəni yoxla və davam et
+        </button>
+    </div>
+</div>
+
+<div class="panel" id="listingsPanel">
+    <h2>Yerləşdirilmiş Elanlarım</h2>
+    <p class="panel-sub">Aktiv və bitmiş elanlarını buradan idarə et. Qəbzlər yalnız burada görünür.</p>
+    <div id="myListings"></div>
+</div>
+
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+        <div class="badges-row" id="detailBadges" style="margin-bottom:8px"></div>
+        <h2 id="detailName"></h2>
+        <img id="detailImage" style="width:100%;height:220px;object-fit:contain;margin:10px 0;border-radius:12px;background:#f8fafc" alt="">
+        <p id="detailDescription"></p>
+        <p id="detailMaterial"></p>
+        <p id="detailSize"></p>
+        <p id="detailDelivery"></p>
+        <h2 class="price" id="detailPrice"></h2>
+        <div class="note-box">
+            <p id="detailSeller"></p>
+            <p id="detailPhone"></p>
+        </div>
+        <a id="whatsappLink" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block">
+            <button type="button" class="whatsapp full">WhatsApp ilə satıcıya yaz</button>
+        </a>
+        <button type="button" class="red full" style="margin-top:10px" onclick="closeModal()">Bağla</button>
+    </div>
+</div>
+
+<div class="modal" id="receiptModal">
+    <div class="modal-content">
+        <h2>Ödəniş qəbzi (şəxsi)</h2>
+        <p class="meta-small">Bu qəbz yalnız sənə görünür. İctimai elanda göstərilmir.</p>
+        <img id="receiptModalImg" style="width:100%;max-height:60vh;object-fit:contain;margin:12px 0;border-radius:12px;background:#f8fafc" alt="Qəbz">
+        <button type="button" class="red full" onclick="closeReceiptModal()">Bağla</button>
+    </div>
+</div>
+
+<footer>
+    <h2>BARIS MARKET</h2>
+    <p>Alış-verişin sadə və birbaşa yolu.</p>
+    <p>© 2026–2027 Baris Market</p>
+</footer>
+
+<script>
+/* =========================================================
+   SAHİB (CIO) WHATSAPP NÖMRƏSİ — bura öz nömrəni yaz
+   Bu nömrə ilə qeydiyyat = ödənişsiz elan
+   ========================================================= */
+const OWNER = {
+    name: "Baris Market Admin (CIO)",
+    phoneDigits: "994501234567",
+    phoneDisplay: "+994 77 543 92 22"
+};
+
+const LAUNCH_DISCOUNT = 0.5;
+const LAUNCH_ACTIVE = true;
+const MAX_PRODUCT_IMAGE_MB = 1.5;
+const MAX_RECEIPT_IMAGE_MB = 2;
+const MIN_ADD_INTERVAL_MS = 8000;
+
+const PHONE_RULES = {
+    "994": { digits: 9, groups: [2,3,2,2], example: "50 123 45 67", hint: "Azərbaycan mobil: 9 rəqəm (məs: 501234567)", stripLeadingZero: true },
+    "1":   { digits: 10, groups: [3,3,4], example: "212 555 0199", hint: "ABŞ/Kanada: 10 rəqəm", stripLeadingZero: false },
+    "90":  { digits: 10, groups: [3,3,4], example: "532 123 4567", hint: "Türkiyə: 10 rəqəm", stripLeadingZero: true },
+    "44":  { digits: 10, groups: [4,6], example: "7400 123456", hint: "Böyük Britaniya: 10 rəqəm", stripLeadingZero: true },
+    "49":  { digits: 11, groups: [3,4,4], example: "151 2345 6789", hint: "Almaniya mobil: ~10-11 rəqəm", stripLeadingZero: true },
+    "33":  { digits: 9,  groups: [1,2,2,2,2], example: "6 12 34 56 78", hint: "Fransa: 9 rəqəm", stripLeadingZero: true },
+    "39":  { digits: 10, groups: [3,3,4], example: "312 345 6789", hint: "İtaliya: 9-10 rəqəm", stripLeadingZero: false },
+    "34":  { digits: 9,  groups: [3,3,3], example: "612 345 678", hint: "İspaniya: 9 rəqəm", stripLeadingZero: false },
+    "7":   { digits: 10, groups: [3,3,2,2], example: "912 345 67 89", hint: "Rusiya/Qazaxıstan: 10 rəqəm", stripLeadingZero: true },
+    "971": { digits: 9,  groups: [2,3,4], example: "50 123 4567", hint: "BƏƏ: 9 rəqəm", stripLeadingZero: true },
+    "966": { digits: 9,  groups: [2,3,4], example: "50 123 4567", hint: "Səudiyyə: 9 rəqəm", stripLeadingZero: true },
+    "81":  { digits: 10, groups: [2,4,4], example: "90 1234 5678", hint: "Yaponiya: 10 rəqəm", stripLeadingZero: true },
+    "82":  { digits: 10, groups: [2,4,4], example: "10 1234 5678", hint: "Cənubi Koreya: 10 rəqəm", stripLeadingZero: true },
+    "86":  { digits: 11, groups: [3,4,4], example: "131 2345 6789", hint: "Çin: 11 rəqəm", stripLeadingZero: true },
+    "91":  { digits: 10, groups: [5,5], example: "81234 56789", hint: "Hindistan: 10 rəqəm", stripLeadingZero: true },
+    "61":  { digits: 9,  groups: [3,3,3], example: "412 345 678", hint: "Avstraliya: 9 rəqəm", stripLeadingZero: true },
+    "55":  { digits: 11, groups: [2,5,4], example: "11 91234 5678", hint: "Braziliya: 10-11 rəqəm", stripLeadingZero: true },
+    "52":  { digits: 10, groups: [3,3,4], example: "55 1234 5678", hint: "Meksika: 10 rəqəm", stripLeadingZero: true },
+    "48":  { digits: 9,  groups: [3,3,3], example: "512 345 678", hint: "Polşa: 9 rəqəm", stripLeadingZero: true },
+    "31":  { digits: 9,  groups: [1,8], example: "6 12345678", hint: "Niderland: 9 rəqəm", stripLeadingZero: true },
+    "41":  { digits: 9,  groups: [2,3,2,2], example: "78 123 45 67", hint: "İsveçrə: 9 rəqəm", stripLeadingZero: true },
+    "46":  { digits: 9,  groups: [2,3,2,2], example: "70 123 45 67", hint: "İsveç: 9 rəqəm", stripLeadingZero: true },
+    "47":  { digits: 8,  groups: [3,2,3], example: "412 34 567", hint: "Norveç: 8 rəqəm", stripLeadingZero: false },
+    "995": { digits: 9,  groups: [3,2,2,2], example: "555 12 34 56", hint: "Gürcüstan: 9 rəqəm", stripLeadingZero: true }
+};
+
+const WEEKLY_PLANS = [
+    { value: 1, label: "1 həftə", standard: 1, vip: 3 },
+    { value: 2, label: "2 həftə", standard: 1.5, vip: 4 },
+    { value: 3, label: "3 həftə", standard: 2, vip: 5 },
+    { value: 4, label: "4 həftə", standard: 2.5, vip: 6 }
+];
+const MONTHLY_PLANS = [
+    { value: 1, label: "1 ay", standard: 1, vip: 3 },
+    { value: 2, label: "2 ay", standard: 2, vip: 5 },
+    { value: 3, label: "3 ay", standard: 3, vip: 7 }
+];
+
+let currentPlanType = "weekly";
+let currentPayMethod = "cash";
+let pendingProduct = null;
+let imageData = "";
+let receiptData = "";
+let receiptHash = "";
+let lastAddAt = 0;
+
+function loadData(key, fallback) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return data ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let products = loadData("bm_products_v6", []);
+let seller = loadData("bm_seller_v6", null);
+let usedReceiptHashes = loadData("bm_receipt_hashes_v6", []);
+let selectedCategory = "";
+
+function saveData() {
+    try {
+        localStorage.setItem("bm_products_v6", JSON.stringify(products));
+        localStorage.setItem("bm_seller_v6", JSON.stringify(seller));
+        localStorage.setItem("bm_receipt_hashes_v6", JSON.stringify(usedReceiptHashes));
+    } catch {
+        alert("Brauzer yaddaşı dolub! Bəzi elanları və ya şəkilləri silmək lazım ola bilər.");
+    }
+}
+
+function sanitizeText(str, maxLen) {
+    return String(str || "")
+        .replace(/[<>]/g, "")
+        .replace(/javascript:/gi, "")
+        .trim()
+        .slice(0, maxLen || 500);
+}
+
+function simpleHash(str) {
+    let h = 5381;
+    for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) + h) ^ str.charCodeAt(i);
+        h = h >>> 0;
+    }
+    const sample = str.length > 200 ? str.slice(50, 150) + str.slice(-80) : str;
+    let h2 = 2166136261;
+    for (let i = 0; i < sample.length; i++) {
+        h2 ^= sample.charCodeAt(i);
+        h2 = Math.imul(h2, 16777619) >>> 0;
+    }
+    return h.toString(16) + "-" + h2.toString(16) + "-" + str.length;
+}
+
+function isOwnerAccount() {
+    return !!(seller && seller.phoneDigits && seller.phoneDigits === OWNER.phoneDigits);
+}
+
+function applyDiscount(fee) {
+    if (!LAUNCH_ACTIVE) return fee;
+    return Math.round(fee * LAUNCH_DISCOUNT * 100) / 100;
+}
+
+function formatMoney(n) {
+    return Number(n).toFixed(2);
+}
+
+function getCurrentRule() {
+    const code = document.getElementById("countryCode").value;
+    return PHONE_RULES[code] || { digits: 10, groups: [3,3,4], example: "", hint: "Nömrəni daxil edin", stripLeadingZero: false };
+}
+
+function onCountryChange() {
+    document.getElementById("sellerPhone").value = "";
+    updatePhoneUI();
+}
+
+function onPhoneInput() {
+    const input = document.getElementById("sellerPhone");
+    let val = input.value.replace(/\D/g, "");
+    const rule = getCurrentRule();
+    if (rule.stripLeadingZero && val.startsWith("0")) val = val.slice(1);
+    if (val.length > rule.digits) val = val.slice(0, rule.digits);
+    input.value = val;
+    updatePhoneUI();
+}
+
+function updatePhoneUI() {
+    const rule = getCurrentRule();
+    const digits = document.getElementById("sellerPhone").value.replace(/\D/g, "");
+    const slotsEl = document.getElementById("phoneSlots");
+    document.getElementById("phoneHint").textContent = rule.hint;
+
+    let html = "";
+    let idx = 0;
+    rule.groups.forEach((g, gi) => {
+        if (gi > 0) html += '<span class="group-gap"></span>';
+        for (let i = 0; i < g; i++) {
+            html += idx < digits.length
+                ? `<span class="slot filled">${digits[idx]}</span>`
+                : `<span class="slot">_</span>`;
+            idx++;
+        }
+    });
+    slotsEl.innerHTML = html;
+
+    const countEl = document.getElementById("phoneCount");
+    countEl.textContent = `${digits.length} / ${rule.digits}`;
+    countEl.className = "phone-count" + (digits.length === rule.digits ? "" : " bad");
+}
+
+function buildInternationalPhone(code, rawNumber) {
+    const cleanCode = String(code || "").replace(/\D/g, "");
+    let cleanNum = String(rawNumber || "").replace(/\D/g, "");
+    const rule = PHONE_RULES[cleanCode];
+    if (rule && rule.stripLeadingZero && cleanNum.startsWith("0")) cleanNum = cleanNum.slice(1);
+    return { digits: cleanCode + cleanNum, formatted: `+${cleanCode} ${cleanNum}` };
+}
+
+function isProductActive(product) {
+    return Date.now() < product.expiresAt;
+}
+
+function formatDateAz(timestamp) {
+    return new Date(timestamp).toLocaleDateString("az-AZ");
+}
+
+function hidePanels() {
+    document.getElementById("sellerPanel").style.display = "none";
+    document.getElementById("listingsPanel").style.display = "none";
+    document.getElementById("home").style.display = "none";
+}
+
+function showHome() {
+    hidePanels();
+    document.getElementById("home").style.display = "block";
+    renderProducts();
+}
+
+function updateOwnerUI() {
+    const free = isOwnerAccount();
+    const banner = document.getElementById("ownerFreeBanner");
+    const sub = document.getElementById("productFormSub");
+    if (banner) banner.style.display = free ? "block" : "none";
+    if (sub) {
+        sub.textContent = free
+            ? "Sahib hesabı: elan yerləşdirmə ödənişsizdir."
+            : "İcarə haqqını ödədikdən sonra elan aktiv olur.";
+    }
+}
+
+function showSeller() {
+    hidePanels();
+    document.getElementById("sellerPanel").style.display = "block";
+    if (seller) {
+        document.getElementById("productForm").style.display = "block";
+        document.getElementById("sellerName").value = seller.name;
+        document.getElementById("countryCode").value = seller.countryCode || "994";
+        document.getElementById("sellerPhone").value = seller.localPhone || "";
+    }
+    updatePhoneUI();
+    fillRentalPlans();
+    updateRentalSummary();
+    resetPaymentUI();
+    setupOwnerCard();
+    updateOwnerUI();
+}
+
+function showMyListings() {
+    hidePanels();
+    document.getElementById("listingsPanel").style.display = "block";
+    renderMyListings();
+}
+
+function selectCategory(btn) {
+    document.querySelectorAll("#categoryChips .chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+    selectedCategory = btn.dataset.category;
+    renderProducts();
+}
+
+function registerSeller() {
+    const name = sanitizeText(document.getElementById("sellerName").value, 80);
+    const countryCode = document.getElementById("countryCode").value;
+    const localPhone = document.getElementById("sellerPhone").value.trim();
+    const rule = getCurrentRule();
+    const phoneInfo = buildInternationalPhone(countryCode, localPhone);
+
+    if (!name) {
+        alert("Adınızı və ya mağaza adını daxil edin!");
+        return;
+    }
+    if (localPhone.replace(/\D/g, "").length !== rule.digits) {
+        alert(`Bu ölkə üçün nömrə ${rule.digits} rəqəm olmalıdır!\nNümunə: ${rule.example}`);
+        return;
+    }
+
+    seller = {
+        name,
+        countryCode,
+        localPhone,
+        phoneDigits: phoneInfo.digits,
+        formattedPhone: phoneInfo.formatted
+    };
+    saveData();
+    document.getElementById("productForm").style.display = "block";
+    updateOwnerUI();
+
+    if (isOwnerAccount()) {
+        alert(`Sahib (CIO) profili yadda saxlandı (${seller.formattedPhone}).\nElan yerləşdirmə ÖDƏNİŞSİZDİR.`);
+    } else {
+        alert(`Satıcı profili yadda saxlandı (${seller.formattedPhone})!`);
+    }
+}
+
+function setPlanType(type) {
+    currentPlanType = type;
+    document.getElementById("btnWeekly").classList.toggle("active", type === "weekly");
+    document.getElementById("btnMonthly").classList.toggle("active", type === "monthly");
+    fillRentalPlans();
+    updateRentalSummary();
+}
+
+function fillRentalPlans() {
+    const select = document.getElementById("rentalPlan");
+    const plans = currentPlanType === "weekly" ? WEEKLY_PLANS : MONTHLY_PLANS;
+    select.innerHTML = "";
+    plans.forEach(p => {
+        const std = applyDiscount(p.standard);
+        const vip = applyDiscount(p.vip);
+        const opt = document.createElement("option");
+        opt.value = p.value;
+        opt.dataset.standardFee = p.standard;
+        opt.dataset.vipFee = p.vip;
+        if (LAUNCH_ACTIVE) {
+            opt.textContent = `${p.label} — Sadə: ${formatMoney(std)} AZN (əvvəl ${formatMoney(p.standard)}) / VIP: ${formatMoney(vip)} AZN`;
+        } else {
+            opt.textContent = `${p.label} — Sadə: ${formatMoney(p.standard)} AZN / VIP: ${formatMoney(p.vip)} AZN`;
+        }
+        select.appendChild(opt);
+    });
+}
+
+function updateRentalSummary() {
+    const select = document.getElementById("rentalPlan");
+    if (!select.options.length) return;
+    const isVip = document.getElementById("isVipCheck").checked;
+    const units = Number(select.value);
+    const standardFee = Number(select.selectedOptions[0].dataset.standardFee);
+    const vipFee = Number(select.selectedOptions[0].dataset.vipFee);
+    const original = isVip ? vipFee : standardFee;
+    const activeFee = applyDiscount(original);
+    const planLabel = isVip ? "VIP plan" : "Sadə plan";
+    const unitLabel = currentPlanType === "weekly" ? "həftə" : "ay";
+
+    if (isOwnerAccount()) {
+        document.getElementById("rentalSummary").innerHTML =
+            `<strong style="color:#059669">Sahib rejimi:</strong> ${units} ${unitLabel} ${planLabel} — <strong>0.00 AZN</strong> (ödənişsiz).`;
+        return;
+    }
+
+    if (LAUNCH_ACTIVE) {
+        document.getElementById("rentalSummary").innerHTML =
+            `<span class="discount-tag">50% ENDİRİM</span><br>
+            Seçilən yerləşdirmə haqqı:
+            <span class="price-old">${formatMoney(original)} AZN</span>
+            <span class="price-new">${formatMoney(activeFee)} AZN</span>
+            (${planLabel}, ${units} ${unitLabel}).`;
+    } else {
+        document.getElementById("rentalSummary").innerHTML =
+            `Seçilən yerləşdirmə haqqı: <strong>${formatMoney(activeFee)} AZN</strong> (${planLabel}, ${units} ${unitLabel}).`;
+    }
+}
+
+function previewImage() {
+    const file = document.getElementById("productImage").files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        alert("Yalnız şəkil faylı seçin!");
+        document.getElementById("productImage").value = "";
+        return;
+    }
+    if (file.size > MAX_PRODUCT_IMAGE_MB * 1024 * 1024) {
+        alert(`Şəkil maksimum ${MAX_PRODUCT_IMAGE_MB} MB ola bilər!`);
+        document.getElementById("productImage").value = "";
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        imageData = e.target.result;
+        const preview = document.getElementById("imagePreview");
+        preview.src = imageData;
+        preview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+}
+
+let proofAiFlag = false; // true = şübhəli / AI ola bilər
+
+function analyzeImageHeuristics(dataUrl, file) {
+    // Brauzerdə tam AI detektoru yoxdur. Bu yüngül yoxlamalardır:
+    // - çox kiçik fayl
+    // - PNG + çox "təmiz" böyük ölçü (AI render tipik)
+    // - EXIF / kamera məlumatı yoxdursa JPEG-də şübhə
+    return new Promise((resolve) => {
+        const warnings = [];
+        let suspicious = false;
+
+        if (file.size < 25 * 1024) {
+            warnings.push("Fayl çox kiçikdir (sıxılmış AI şəkli ola bilər).");
+            suspicious = true;
+        }
+        if (file.type === "image/png" && file.size > 800 * 1024) {
+            warnings.push("Böyük PNG — bəzən AI generasiyasında olur.");
+        }
+
+        const img = new Image();
+        img.onload = function() {
+            const w = img.naturalWidth || 0;
+            const h = img.naturalHeight || 0;
+            if (w < 200 || h < 200) {
+                warnings.push("Şəkil ölçüsü çox kiçikdir.");
+                suspicious = true;
+            }
+            // Çox "kvadrat" və dəqiq 1024/1536 kimi AI ölçüləri
+            const aiSizes = [512, 768, 1024, 1280, 1536, 2048];
+            if (aiSizes.includes(w) && aiSizes.includes(h)) {
+                warnings.push("Ölçü AI generator ölçülərinə oxşayır.");
+                suspicious = true;
+            }
+
+            // JPEG-də kamera izi (EXIF) yoxlanışı — sadə: data URL-də "Exif" / "JFIF"
+            if (file.type === "image/jpeg") {
+                const head = dataUrl.slice(0, 500);
+                if (!/exif|jfif|camera|apple|samsung|xiaomi|huawei|iphone/i.test(head) && file.size > 100000) {
+                    // Zəif siqnal — tək başına bloklamırıq
+                    warnings.push("Kamera / EXIF izi zəif görünür (mütləq AI demək deyil).");
+                }
+            }
+
+            resolve({ suspicious, warnings });
+        };
+        img.onerror = function() {
+            resolve({ suspicious: true, warnings: ["Şəkil oxuna bilmədi."] });
+        };
+        img.src = dataUrl;
+    });
+}
+
+function previewReceipt() {
+    const file = document.getElementById("receiptImage").files[0];
+    const statusEl = document.getElementById("aiCheckStatus");
+    statusEl.textContent = "";
+    proofAiFlag = false;
+
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        alert("Ödəniş sübutu üçün şəkil seçin!");
+        document.getElementById("receiptImage").value = "";
+        return;
+    }
+    if (file.size > MAX_RECEIPT_IMAGE_MB * 1024 * 1024) {
+        alert(`Şəkil maksimum ${MAX_RECEIPT_IMAGE_MB} MB ola bilər!`);
+        document.getElementById("receiptImage").value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async function(e) {
+        const data = e.target.result;
+        const hash = simpleHash(data);
+
+        if (usedReceiptHashes.includes(hash)) {
+            alert("Bu şəkil artıq əvvəl istifadə olunub! Başqa (yeni) şəkil yükləyin.");
+            receiptData = "";
+            receiptHash = "";
+            document.getElementById("receiptImage").value = "";
+            document.getElementById("receiptPreview").style.display = "none";
+            statusEl.textContent = "❌ Təkrar şəkil — rədd edildi.";
+            statusEl.style.color = "#b91c1c";
+            return;
+        }
+
+        statusEl.textContent = "Şəkil yoxlanılır...";
+        statusEl.style.color = "#64748b";
+
+        const analysis = await analyzeImageHeuristics(data, file);
+        proofAiFlag = analysis.suspicious;
+
+        if (analysis.suspicious) {
+            statusEl.style.color = "#b91c1c";
+            statusEl.textContent = "⚠ Şübhəli şəkil (AI / saxta ola bilər): " + (analysis.warnings.join(" ") || "");
+            // Tam bloklama: istifadəçi istəsə yenidən yükləyə bilər; təsdiqdə xəbərdarlıq çıxacaq
+        } else {
+            statusEl.style.color = "#059669";
+            statusEl.textContent = "✅ Şəkil qəbul olundu (təkrar deyil" + (analysis.warnings.length ? "; qeyd: " + analysis.warnings.join(" ") : "") + ").";
+        }
+
+        receiptData = data;
+        receiptHash = hash;
+        const preview = document.getElementById("receiptPreview");
+        preview.src = receiptData;
+        preview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+}
+
+function getSelectedDeliveries() {
+    return Array.from(document.querySelectorAll(".delivery-check:checked")).map(cb => cb.value);
+}
+
+function resetPaymentUI() {
+    pendingProduct = null;
+    receiptData = "";
+    receiptHash = "";
+    proofAiFlag = false;
+    currentPayMethod = "cash";
+    document.getElementById("paymentSection").style.display = "none";
+    document.getElementById("preparePaymentBtn").style.display = "block";
+    document.getElementById("receiptZone").style.display = "block";
+    document.getElementById("payCash").classList.add("active");
+    document.getElementById("payCard").classList.remove("active");
+    document.getElementById("receiptImage").value = "";
+    document.getElementById("receiptPreview").style.display = "none";
+    const statusEl = document.getElementById("aiCheckStatus");
+    if (statusEl) statusEl.textContent = "";
+    updateProofLabels();
+}
+
+function setupOwnerCard() {
+    document.getElementById("ownerName").textContent = OWNER.name;
+    document.getElementById("ownerPhoneDisplay").textContent = OWNER.phoneDisplay;
+    const msg = encodeURIComponent("Salam! BARIS MARKET-də elan yerləşdirmək üçün icarə haqqını ödəmək istəyirəm.");
+    document.getElementById("ownerWhatsappLink").href = `https://wa.me/${OWNER.phoneDigits}?text=${msg}`;
+}
+
+function updateProofLabels() {
+    const label = document.getElementById("proofLabel");
+    if (!label) return;
+    if (currentPayMethod === "cash") {
+        label.textContent = "Nağd ödəniş şəkli (əldə verilən pul)";
+    } else {
+        label.textContent = "Kart ödəniş qəbzi (bank / app)";
+    }
+}
+
+function setPayMethod(method) {
+    currentPayMethod = method;
+    document.getElementById("payCash").classList.toggle("active", method === "cash");
+    document.getElementById("payCard").classList.toggle("active", method === "card");
+    document.getElementById("receiptZone").style.display = "block";
+    // Metod dəyişəndə köhnə şəkli sıfırla (təhlükəsizlik)
+    receiptData = "";
+    receiptHash = "";
+    proofAiFlag = false;
+    document.getElementById("receiptImage").value = "";
+    document.getElementById("receiptPreview").style.display = "none";
+    const statusEl = document.getElementById("aiCheckStatus");
+    if (statusEl) statusEl.textContent = "";
+    updateProofLabels();
+}
+
+function buildPendingFromForm() {
+    if (!seller) {
+        alert("Əvvəlcə satıcı profilini yadda saxlayın!");
+        return null;
+    }
+
+    const name = sanitizeText(document.getElementById("productName").value, 100);
+    const category = document.getElementById("productCategory").value;
+    const material = sanitizeText(document.getElementById("productMaterial").value, 60);
+    const size = sanitizeText(document.getElementById("productSize").value, 40);
+    const price = Number(document.getElementById("productPrice").value);
+    const description = sanitizeText(document.getElementById("productDescription").value, 800);
+    const deliveries = getSelectedDeliveries();
+    const isVip = document.getElementById("isVipCheck").checked;
+
+    const planSelect = document.getElementById("rentalPlan");
+    const units = Number(planSelect.value);
+    const standardFee = Number(planSelect.selectedOptions[0].dataset.standardFee);
+    const vipFee = Number(planSelect.selectedOptions[0].dataset.vipFee);
+    const originalFee = isVip ? vipFee : standardFee;
+    const ownerFree = isOwnerAccount();
+    const rentalFee = ownerFree ? 0 : applyDiscount(originalFee);
+
+    if (!name || !imageData || !Number.isFinite(price) || price <= 0) {
+        alert("Məhsul adı, şəkil və düzgün qiymət daxil edin!");
+        return null;
+    }
+    if (deliveries.length === 0) {
+        alert("Ən azı bir çatdırılma üsulu seçin!");
+        return null;
+    }
+    if (Date.now() - lastAddAt < MIN_ADD_INTERVAL_MS) {
+        alert("Çox tez-tez elan yerləşdirirsiniz. Bir neçə saniyə gözləyin.");
+        return null;
+    }
+
+    const now = Date.now();
+    const msPerUnit = currentPlanType === "weekly"
+        ? 7 * 24 * 60 * 60 * 1000
+        : 30 * 24 * 60 * 60 * 1000;
+
+    return {
+        id: now,
+        name,
+        category,
+        material,
+        size,
+        price,
+        description,
+        deliveries,
+        isVip,
+        image: imageData,
+        seller: seller.name,
+        phoneDigits: seller.phoneDigits,
+        formattedPhone: seller.formattedPhone,
+        rentalUnits: units,
+        rentalType: currentPlanType,
+        rentalFee,
+        originalFee,
+        discountApplied: LAUNCH_ACTIVE && !ownerFree,
+        ownerFree,
+        expiresAt: now + units * msPerUnit,
+        payMethod: ownerFree ? "owner_free" : null,
+        receipt: null,
+        receiptHash: null,
+        paidAt: null
+    };
+}
+
+function preparePayment() {
+    const product = buildPendingFromForm();
+    if (!product) return;
+
+    pendingProduct = product;
+
+    // CIO / sahib → ödənişsiz birbaşa yerləşdir
+    if (isOwnerAccount()) {
+        if (!confirm("Sahib rejimi: elan ödənişsiz yerləşdiriləcək. Davam edilsin?")) {
+            pendingProduct = null;
+            return;
+        }
+        finalizeAdd(pendingProduct);
+        return;
+    }
+
+    const unitLabel = currentPlanType === "weekly" ? "həftə" : "ay";
+    let priceHtml = LAUNCH_ACTIVE
+        ? `<span class="price-old">${formatMoney(product.originalFee)} AZN</span> <span class="price-new">${formatMoney(product.rentalFee)} AZN</span>`
+        : `<strong>${formatMoney(product.rentalFee)} AZN</strong>`;
+
+    document.getElementById("paymentText").innerHTML =
+        `${priceHtml} ödəyin (${product.isVip ? "VIP" : "Sadə"} plan, ${product.rentalUnits} ${unitLabel}).<br>
+         Aşağıdakı WhatsApp nömrəsinə yazıb ödəniş edin, sonra təsdiqləyin.`;
+
+    setupOwnerCard();
+    document.getElementById("paymentSection").style.display = "block";
+    document.getElementById("receiptZone").style.display = "block";
+    document.getElementById("preparePaymentBtn").style.display = "none";
+    updateProofLabels();
+    document.getElementById("paymentSection").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function confirmPaymentAndAdd() {
+    if (!pendingProduct) {
+        alert("Əvvəlcə elanı hazırlayın!");
+        return;
+    }
+    if (isOwnerAccount()) {
+        finalizeAdd(pendingProduct);
+        return;
+    }
+
+    // Həm nağd, həm kart üçün ödəniş sübutu məcburidir
+    if (!receiptData || !receiptHash) {
+        const need = currentPayMethod === "cash"
+            ? "Nağd ödəniş üçün əldə verilən pulun şəklini yükləyin!"
+            : "Kart ödənişi üçün qəbz şəklini yükləyin!";
+        alert(need);
+        return;
+    }
+    if (usedReceiptHashes.includes(receiptHash)) {
+        alert("Bu şəkil artıq istifadə olunub! Yeni (fərqli) şəkil yükləyin.");
+        return;
+    }
+    if (proofAiFlag) {
+        const ok = confirm(
+            "⚠ Bu şəkil şübhəli görünür (AI / saxta ola bilər).\n\n" +
+            "Real kameradan çəkilmiş yeni şəkil yükləməyiniz tövsiyə olunur.\n\n" +
+            "Yenə də davam etmək istəyirsiniz?"
+        );
+        if (!ok) return;
+    }
+
+    pendingProduct.payMethod = currentPayMethod;
+    pendingProduct.receipt = receiptData;
+    pendingProduct.receiptHash = receiptHash;
+    pendingProduct.proofSuspicious = !!proofAiFlag;
+    pendingProduct.paidAt = Date.now();
+    finalizeAdd(pendingProduct);
+}
+
+function finalizeAdd(product) {
+    if (product.receiptHash) {
+        usedReceiptHashes.push(product.receiptHash);
+    }
+    products.push(product);
+    lastAddAt = Date.now();
+    saveData();
+
+    const unitLabel = product.rentalType === "weekly" ? "həftəlik" : "aylıq";
+    const feeMsg = product.ownerFree ? "ödənişsiz (sahib)" : `${formatMoney(product.rentalFee)} AZN`;
+    alert(`"${product.name}" məhsulu ${product.rentalUnits} ${unitLabel} ${product.isVip ? "VIP" : "Sadə"} (${feeMsg}) ilə əlavə olundu!`);
+
+    document.getElementById("productName").value = "";
+    document.getElementById("productMaterial").value = "";
+    document.getElementById("productSize").value = "";
+    document.getElementById("productPrice").value = "";
+    document.getElementById("productDescription").value = "";
+    document.getElementById("productImage").value = "";
+    document.getElementById("isVipCheck").checked = false;
+    imageData = "";
+    document.getElementById("imagePreview").style.display = "none";
+    updateRentalSummary();
+    resetPaymentUI();
+    renderProducts();
+}
+
+function renderProducts() {
+    const container = document.getElementById("products");
+    const search = document.getElementById("search").value.toLowerCase().trim();
+    const sort = document.getElementById("sortFilter").value;
+
+    let filtered = products.filter(p => {
+        if (!isProductActive(p)) return false;
+        const matchesSearch =
+            p.name.toLowerCase().includes(search) ||
+            p.category.toLowerCase().includes(search);
+        const matchesCategory = !selectedCategory || p.category === selectedCategory;
+        return matchesSearch && matchesCategory;
+    });
+
+    filtered.sort((a, b) => {
+        if (a.isVip && !b.isVip) return -1;
+        if (!a.isVip && b.isVip) return 1;
+        if (sort === "low") return a.price - b.price;
+        if (sort === "high") return b.price - a.price;
+        return b.id - a.id;
+    });
+
+    container.innerHTML = "";
+    if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty">Bu kateqoriya və ya axtarış üzrə aktiv məhsul tapılmadı.</div>';
+        return;
+    }
+
+    filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = p.isVip ? "product vip-card" : "product";
+
+        const img = document.createElement("img");
+        img.src = p.image;
+        img.alt = p.name;
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const badgesRow = document.createElement("div");
+        badgesRow.className = "badges-row";
+        if (p.isVip) {
+            const vipBadge = document.createElement("span");
+            vipBadge.className = "vip-badge";
+            vipBadge.textContent = "VIP";
+            badgesRow.appendChild(vipBadge);
+        }
+        const badge = document.createElement("span");
+        badge.className = "category-badge";
+        badge.textContent = p.category;
+        badgesRow.appendChild(badge);
+
+        const title = document.createElement("h3");
+        title.style.marginTop = "8px";
+        title.style.fontWeight = "800";
+        title.textContent = p.name;
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = formatMoney(p.price) + " AZN";
+
+        const sellerLine = document.createElement("p");
+        sellerLine.className = "meta-small";
+        sellerLine.textContent = `Satıcı: ${p.seller}`;
+
+        const deliveryLine = document.createElement("p");
+        deliveryLine.className = "meta-small";
+        const deliveryList = Array.isArray(p.deliveries) && p.deliveries.length
+            ? p.deliveries.join(", ")
+            : "Razılaşma yolu ilə";
+        deliveryLine.textContent = `Çatdırılma: ${deliveryList}`;
+
+        const actionWrap = document.createElement("div");
+        actionWrap.className = "card-action";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "green full";
+        button.textContent = "Məhsula bax";
+        button.onclick = () => openProduct(p.id);
+        actionWrap.appendChild(button);
+
+        info.append(badgesRow, title, price, sellerLine, deliveryLine, actionWrap);
+        card.append(img, info);
+        container.appendChild(card);
+    });
+}
+
+function openProduct(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    const deliveryList = Array.isArray(product.deliveries) && product.deliveries.length
+        ? product.deliveries.join(", ")
+        : "Razılaşma yolu ilə";
+
+    const badgesWrap = document.getElementById("detailBadges");
+    badgesWrap.innerHTML = "";
+    if (product.isVip) {
+        const vipBadge = document.createElement("span");
+        vipBadge.className = "vip-badge";
+        vipBadge.textContent = "VIP ELAN";
+        badgesWrap.appendChild(vipBadge);
+    }
+    const catBadge = document.createElement("span");
+    catBadge.className = "category-badge";
+    catBadge.textContent = product.category;
+    badgesWrap.appendChild(catBadge);
+
+    document.getElementById("detailName").textContent = product.name;
+    document.getElementById("detailImage").src = product.image;
+    document.getElementById("detailDescription").textContent = product.description || "Əlavə məlumat yoxdur.";
+    document.getElementById("detailMaterial").textContent = "Material: " + (product.material || "Qeyd olunmayıb");
+    document.getElementById("detailSize").textContent = "Ölçü: " + (product.size || "Standart");
+    document.getElementById("detailDelivery").textContent = "Çatdırılma: " + deliveryList;
+    document.getElementById("detailPrice").textContent = formatMoney(product.price) + " AZN";
+    document.getElementById("detailSeller").textContent = "Satıcı: " + product.seller;
+    document.getElementById("detailPhone").textContent = "WhatsApp nömrəsi: " + product.formattedPhone;
+
+    // Qəbz heç vaxt ictimai modala qoyulmur
+    const text = encodeURIComponent(
+        `Salam! BARIS MARKET-də "${product.name}" (${formatMoney(product.price)} AZN) məhsulu ilə maraqlanıram. Çatdırılma: ${deliveryList}.`
+    );
+    document.getElementById("whatsappLink").href = `https://wa.me/${product.phoneDigits}?text=${text}`;
+    document.getElementById("detailModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("detailModal").style.display = "none";
+}
+
+function openReceiptModal(id) {
+    const product = products.find(p => p.id === id);
+    if (!product || !product.receipt) {
+        alert("Bu elan üçün qəbz yoxdur.");
+        return;
+    }
+    document.getElementById("receiptModalImg").src = product.receipt;
+    document.getElementById("receiptModal").style.display = "flex";
+}
+
+function closeReceiptModal() {
+    document.getElementById("receiptModal").style.display = "none";
+    document.getElementById("receiptModalImg").src = "";
+}
+
+function deleteProduct(id) {
+    if (!confirm("Bu elanı silmək istədiyinizə əminsiniz?")) return;
+    products = products.filter(p => p.id !== id);
+    saveData();
+    renderMyListings();
+    renderProducts();
+}
+
+function renderMyListings() {
+    const box = document.getElementById("myListings");
+    box.innerHTML = "";
+
+    if (products.length === 0) {
+        box.innerHTML = "<p style='color:#64748b'>Hələ yerləşdirilmiş elan yoxdur.</p>";
+        return;
+    }
+
+    products.slice().reverse().forEach(p => {
+        const active = isProductActive(p);
+        const unitLabel = p.rentalType === "weekly" ? "həftə" : "ay";
+        const feeText = p.ownerFree ? "0 AZN (sahib)" : (p.rentalFee != null ? `${formatMoney(p.rentalFee)} AZN` : "—");
+        let payText = "—";
+        if (p.payMethod === "card") payText = "Kart" + (p.proofSuspicious ? " ⚠" : "");
+        else if (p.payMethod === "cash") payText = "Nağd" + (p.proofSuspicious ? " ⚠" : "");
+        else if (p.payMethod === "owner_free") payText = "Sahib (pulsuz)";
+
+        const card = document.createElement("div");
+        card.style.cssText = `
+            padding:16px; border-radius:14px; margin-bottom:12px;
+            background:${p.isVip ? "#fffbeb" : "#f8fafc"};
+            border:1px solid ${p.isVip ? "#f59e0b" : "#e2e8f0"};
+        `;
+
+        const title = document.createElement("h3");
+        title.style.fontWeight = "800";
+        title.textContent = `${p.isVip ? "[VIP] " : ""}${p.name} — ${formatMoney(p.price)} AZN`;
+
+        const meta = document.createElement("p");
+        meta.style.cssText = "margin:8px 0; font-size:13px; color:#475569";
+        meta.textContent =
+            `Növ: ${p.isVip ? "VIP" : "Sadə"} | Ödəniş: ${payText} | ` +
+            `İcarə: ${p.rentalUnits || "?"} ${unitLabel} (${feeText}) | ` +
+            `Bitmə: ${formatDateAz(p.expiresAt)} | ` +
+            `Status: ${active ? "Aktiv" : "Müddəti bitib"}`;
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px";
+
+        if (p.receipt) {
+            const viewBtn = document.createElement("button");
+            viewBtn.type = "button";
+            viewBtn.className = "navy";
+            viewBtn.textContent = "🔒 Ödəniş şəklina bax (şəxsi)";
+            viewBtn.onclick = () => openReceiptModal(p.id);
+            actions.appendChild(viewBtn);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "red";
+        delBtn.textContent = "Elanı sil";
+        delBtn.onclick = () => deleteProduct(p.id);
+        actions.appendChild(delBtn);
+
+        card.append(title, meta, actions);
+        box.appendChild(card);
+    });
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", function(e) {
+        if (e.target === modal) {
+            modal.style.display = "none";
+            if (modal.id === "receiptModal") {
+                document.getElementById("receiptModalImg").src = "";
+            }
+        }
+
+
+    });
+
+
+
+});
+
+setupOwnerCard();
+fillRentalPlans();
+updatePhoneUI();
+renderProducts();
+</script>
+</body>
+</html>
+ 
